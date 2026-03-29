@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>أسواق زيتونة</title>
+<meta name="description" content="نظام إدارة أسعار أسواق زيتونة">
+<meta name="theme-color" content="#1a7a4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="زيتونة">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#1a7a4a;--green-light:#25a864;--green-dark:#0f4f2e;--gold:#f5c842;--bg:#f0f4f0;--card:#fff;--text:#1a2e1a;--muted:#6b7c6b;--border:#d4e4d4;--danger:#e53935;--shadow:0 4px 20px rgba(26,122,74,0.12);--fs:16px}
+  body.dark{--bg:#0f1a0f;--card:#1a2a1a;--text:#e0f0e0;--muted:#7a9a7a;--border:#2a4a2a;--shadow:0 4px 20px rgba(0,0,0,0.4)}
+  body.dark .auth-box{background:#1a2a1a}
+  body.dark .auth-tab.active{background:#2a4a2a;color:var(--gold)}
+  body.dark .auth-tabs{background:#0f1a0f}
+  body.dark input[type=text],body.dark input[type=number],body.dark input[type=password],body.dark select{background:#0f1a0f;color:var(--text);border-color:var(--border)}
+  body.dark input:focus,body.dark select:focus{background:#1a2a1a}
+  body.dark .modal{background:#1a2a1a}
+  body.dark .mc{background:#1a2a1a;color:var(--muted);border-color:var(--border)}
+  body.dark .tabs{background:#1a2a1a;border-color:var(--border)}
+  body.dark .gray{background:#2a3a2a;color:var(--muted)}
+  body{font-size:var(--fs)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:var(--fs);transition:background .3s,color .3s}
+  .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,var(--green-dark),var(--green))}
+  .auth-box{background:#fff;border-radius:24px;padding:32px 24px;width:100%;max-width:420px;box-shadow:0 8px 40px rgba(0,0,0,0.2)}
+  .auth-logo{text-align:center;font-size:48px;margin-bottom:8px}
+  .auth-title{text-align:center;font-size:24px;font-weight:800;color:var(--green-dark);margin-bottom:4px}
+  .auth-sub{text-align:center;font-size:14px;color:var(--muted);margin-bottom:24px}
+  .auth-tabs{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:20px;gap:4px}
+  .auth-tab{flex:1;padding:9px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-radius:10px;border:none;background:transparent;font-family:'Tajawal',sans-serif;transition:all .2s}
+  .auth-tab.active{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .auth-section{display:none}.auth-section.active{display:block}
+  .ig{margin-bottom:14px}
+  label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=number],input[type=password],select{width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-family:'Tajawal',sans-serif;font-size:16px;color:var(--text);background:var(--bg);transition:border .2s;outline:none}
+  input:focus,select:focus{border-color:var(--green);background:#fff}
+  .btn{width:100%;padding:14px;border:none;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+  .btn:active{transform:scale(.97)}
+  .g{background:linear-gradient(135deg,var(--green-light),var(--green));color:#fff;box-shadow:0 4px 12px rgba(26,122,74,.3)}
+  .b{background:linear-gradient(135deg,#1565c0,#1976d2);color:#fff}
+  .r{background:#e53935;color:#fff}
+  .sm{padding:8px 14px;width:auto;font-size:13px;border-radius:8px;margin-bottom:0}
+  .gld{background:var(--gold);color:var(--green-dark)}
+  .gray{background:#e0e0e0;color:var(--muted)}
+  .auth-err{background:#fdecea;color:var(--danger);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;margin-bottom:12px;display:none}
+  .auth-err.on{display:block}
+  #app{display:none}
+  .offline-badge{display:none;background:#e65100;color:#fff;text-align:center;padding:7px;font-size:13px;font-weight:700}
+  .offline-badge.on{display:block}
+  header{background:linear-gradient(135deg,var(--green-dark),var(--green));padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,0.18);position:sticky;top:0;z-index:100}
+  .htitle{color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .hright{display:flex;align-items:center;gap:6px}
+  .hcount{background:var(--gold);color:var(--green-dark);font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .huser{color:rgba(255,255,255,0.85);font-size:12px;font-weight:700}
+  .sync-btn{background:rgba(255,255,255,0.2);border:none;color:#fff;font-size:16px;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .sync-btn.spinning{animation:spin .8s linear infinite}
+  .logout-btn{background:rgba(255,255,255,0.15);border:none;color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:16px;cursor:pointer;font-family:'Tajawal',sans-serif}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .tabs{display:flex;background:#fff;border-bottom:2px solid var(--border);position:sticky;top:61px;z-index:99}
+  .tab{flex:1;padding:11px 6px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s}
+  .tab.active{color:var(--green);border-bottom-color:var(--green)}
+  .ti{font-size:15px;display:block;margin-bottom:2px}
+  .sec{display:none;padding:14px}.sec.active{display:block}
+  .card{background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px;border:1px solid var(--border)}
+  .ctitle{font-size:16px;font-weight:800;color:var(--green-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .prev{display:none;border-radius:12px;overflow:hidden;margin-bottom:12px;background:#111}
+  .prev.on{display:block}
+  .prev img{width:100%;max-height:200px;object-fit:contain;display:block}
+  .pstat{padding:10px;text-align:center;font-size:14px;font-weight:700}
+  .pstat.loading{color:var(--gold);background:#222}
+  .pstat.ok{color:#fff;background:var(--green)}
+  .pstat.fail{color:#fff;background:var(--danger)}
+  .rok{background:linear-gradient(135deg,var(--green-dark),var(--green));border-radius:16px;padding:22px;text-align:center;color:#fff;display:none;margin-bottom:14px;animation:pop .3s ease}
+  .rok.on{display:block}
+  .rname{font-size:19px;font-weight:800;margin-bottom:6px}
+  .rprice{font-size:40px;font-weight:800;color:var(--gold)}
+  .rbc{font-size:12px;opacity:.7;margin-top:6px}
+  .rno{background:linear-gradient(135deg,#c62828,#e53935);border-radius:16px;padding:18px;text-align:center;color:#fff;display:none;margin-bottom:14px}
+  .rno.on{display:block}
+  @keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .sc{background:var(--card);border-radius:14px;padding:14px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow)}
+  .sn{font-size:28px;font-weight:800;color:var(--green)}
+  .sl{font-size:12px;color:var(--muted);font-weight:700;margin-top:4px}
+  .sbox{position:relative;margin-bottom:12px}
+  .sbox input{padding-right:40px}
+  .si2{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted)}
+  .pi{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.05);animation:sli .2s ease}
+  @keyframes sli{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+  .pinfo{flex:1}.pn{font-size:15px;font-weight:700}.pb{font-size:12px;color:var(--muted);margin-top:2px}
+  .pp{font-size:18px;font-weight:800;color:var(--green);margin-left:8px;white-space:nowrap;text-align:left}
+  .pa{display:flex;gap:5px;margin-right:8px}
+  .empty{text-align:center;padding:40px 20px;color:var(--muted)}
+  .empty .ei{font-size:48px;margin-bottom:12px}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green-dark);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:700;z-index:9999;transition:transform .3s;white-space:nowrap;max-width:90vw;text-align:center}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+  .mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center}
+  .mbg.on{display:flex}
+  .modal{background:#fff;border-radius:20px 20px 0 0;padding:22px 18px;width:100%;max-width:500px;animation:su .3s ease}
+  @keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .mt2{font-size:17px;font-weight:800;color:var(--green-dark);margin-bottom:14px;text-align:center}
+  .mba{display:flex;gap:8px;margin-top:14px}
+  .mc{flex:1;padding:12px;border:2px solid var(--border);border-radius:10px;background:#fff;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;color:var(--muted)}
+  .ms{flex:2;padding:12px;border:none;border-radius:10px;background:var(--green);color:#fff;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer}
+  #si1,#si2f{display:none}
+  .cloud-status{text-align:center;font-size:11px;color:var(--muted);padding:3px;margin-bottom:6px}
+  .cloud-status.ok{color:var(--green)}
+  .cloud-status.err{color:var(--danger)}
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="authPage">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">🫒</div>
+      <div class="auth-title">أسواق زيتونة</div>
+      <div class="auth-sub">نظام إدارة الأسعار</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuth('login')">دخول</button>
+        <button class="auth-tab" onclick="switchAuth('register')">حساب جديد</button>
+        <button class="auth-tab" onclick="switchAuth('forgot')">نسيت كلمة المرور</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-section active" id="auth-login">
+        <div class="auth-err" id="login-err"></div>
+        <div class="ig"><label>اسم المستخدم</label><input type="text" id="l-user" placeholder="اسم المستخدم"></div>
+        <div class="ig"><label>كلمة المرور</label><input type="password" id="l-pass" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <button class="btn g" onclick="doLogin()">🔐 دخول</button>
+        <div id="forgot-hint" style="display:none;text-align:center;margin-top:4px">
+          <button onclick="switchAuth('forgot');document.getElementById('f-user').value=document.getElementById('l-user').value" style="background:none;border:none;color:var(--green);font-size:14px;font-weight:700;cursor:pointer;font-family:Tajawal;text-decoration:underline">🔑 نسيت كلمة المرور؟</button>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-section" id="auth-register">
+        <div class="auth-err" id="reg-err"></div>
+        <div class="ig"><label>اسم المستخدم *</label><input type="text" id="r-user" placeholder="اختار اسم فريد"></div>
+        <div class="ig"><label>كلمة المرور *</label><input type="password" id="r-pass" placeholder="6 أحرف على الأقل"></div>
+        <div class="ig"><label>تأكيد كلمة المرور *</label><input type="password" id="r-pass2" placeholder="أعد كتابة كلمة المرور"></div>
+        <div class="ig">
+          <label>سؤال الأمان *</label>
+          <select id="r-sq">
+            <option value="">-- اختار سؤال --</option>
+            <option>ما اسم مدرستك الابتدائية؟</option>
+            <option>ما اسم أول حيوان أليف امتلكته؟</option>
+            <option>ما اسم مدينة ميلادك؟</option>
+            <option>ما اسم والدتك قبل الزواج؟</option>
+            <option>ما هو طبقك المفضل؟</option>
+          </select>
+        </div>
+        <div class="ig"><label>إجابة سؤال الأمان *</label><input type="text" id="r-sa" placeholder="احفظها جيداً"></div>
+        <button class="btn g" onclick="doRegister()">✅ إنشاء الحساب</button>
+      </div>
+
+      <!-- FORGOT -->
+      <div class="auth-section" id="auth-forgot">
+        <div class="auth-err" id="forg-err"></div>
+        <div id="forg-step1">
+          <div class="ig"><label>اسم المستخدم</label><input type="text" id="f-user" placeholder="أدخل اسم المستخدم"></div>
+          <button class="btn g" onclick="forgotStep1()">🔍 بحث</button>
+        </div>
+        <div id="forg-step2" style="display:none">
+          <div class="ig"><label id="f-sq-label" style="color:var(--green-dark);font-size:15px;font-weight:800"></label></div>
+          <div class="ig"><label>إجابة سؤال الأمان</label><input type="text" id="f-sa" placeholder="الإجابة"></div>
+          <div class="ig"><label>كلمة المرور الجديدة</label><input type="password" id="f-np" placeholder="6 أحرف على الأقل"></div>
+          <div class="ig"><label>تأكيد كلمة المرور</label><input type="password" id="f-np2" placeholder="أعد الكتابة"></div>
+          <button class="btn g" onclick="forgotStep2()">🔐 تغيير كلمة المرور</button>
+          <button class="btn gray" onclick="resetForgot()">رجوع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="offline-badge" id="offlineBadge">📵 وضع بدون إنترنت - البيانات محلية</div>
+  <header>
+    <div class="htitle">🫒 أسواق زيتونة</div>
+    <div class="hright">
+      <span class="huser" id="huser"></span>
+      <div class="hcount" id="hcount">0 منتج</div>
+      <button class="sync-btn" id="syncBtn" onclick="syncNow()">🔄</button>
+      <button class="logout-btn" onclick="doLogout()">خروج</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" onclick="goTab('scan',this)"><span class="ti">📷</span>مسح</div>
+    <div class="tab" onclick="goTab('add',this)"><span class="ti">➕</span>إضافة</div>
+    <div class="tab" onclick="goTab('list',this)"><span class="ti">📦</span>المنتجات</div>
+    <div class="tab" onclick="goTab('settings',this)"><span class="ti">⚙️</span>إعدادات</div>
+  </div>
+
+  <!-- SCAN -->
+  <div class="sec active" id="tab-scan">
+    <div class="card">
+      <div class="ctitle">📷 مسح الباركود</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+        <button class="btn b" style="margin:0" onclick="startQR()">📱 مسح مباشر (QR)</button>
+        <button class="btn b" style="margin:0" onclick="document.getElementById('si1').click()">📷 التقاط صورة</button>
+      </div>
+      <input id="si1" type="file" accept="image/*" capture="environment" onchange="handleImg(this,'scan')">
+      <!-- QR SCANNER -->
+      <div id="qr-wrap" style="display:none;margin-bottom:12px;border-radius:12px;overflow:hidden;position:relative;background:#000">
+        <video id="qr-video" style="width:100%;max-height:240px;display:block" autoplay playsinline muted></video>
+        <div style="position:absolute;inset:0;border:3px solid var(--gold);border-radius:12px;pointer-events:none"></div>
+        <button onclick="stopQR()" style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.6);border:none;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;cursor:pointer;font-family:Tajawal">✕ إغلاق</button>
+        <div id="qr-status" style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.6);color:var(--gold);text-align:center;padding:8px;font-size:13px;font-weight:700">🔍 جارٍ المسح...</div>
+      </div>
+      <div class="prev" id="p1"><img id="img1" src="" alt=""><div class="pstat loading" id="ps1">⏳ جارٍ القراءة...</div></div>
+      <div class="ig">
+        <label>أو أدخل الباركود يدوياً</label>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="mbc" placeholder="أدخل رقم الباركود" style="flex:1" onkeydown="if(event.key==='Enter')searchBC()">
+          <button class="btn g" style="width:auto;padding:12px 16px;margin:0" onclick="searchBC()">🔍</button>
+        </div>
+      </div>
+    </div>
+    <div class="rok" id="rok"><div class="rname" id="rname"></div><div class="rprice"><span id="rprice"></span> <span style="font-size:18px">د.ع</span></div><div class="rbc" id="rbc"></div></div>
+    <div class="rno" id="rno"><div style="font-size:30px;margin-bottom:8px">❌</div><div style="font-size:17px;font-weight:700">المنتج غير موجود!</div><div style="font-size:13px;opacity:.8;margin-top:4px">اذهب لتبويب "إضافة" لإضافته</div></div>
+  </div>
+
+  <!-- ADD -->
+  <div class="sec" id="tab-add">
+    <div class="card">
+      <div class="ctitle">➕ إضافة منتج جديد</div>
+      <div class="ig"><label>اسم المنتج *</label><input type="text" id="an" placeholder="مثال: شيبس ليز كبير"></div>
+      <div class="ig"><label>السعر (د.ع) *</label><input type="number" id="ap" placeholder="مثال: 1500"></div>
+      <div class="ig">
+        <label>الفئة</label>
+        <select id="acat">
+          <option value="">-- بدون فئة --</option>
+          <option>🥤 مشروبات</option>
+          <option>🥫 معلبات</option>
+          <option>🧊 مجمدات</option>
+          <option>🍞 مخبوزات</option>
+          <option>🧴 منظفات</option>
+          <option>🍬 حلويات وسناكس</option>
+          <option>🥛 ألبان وأجبان</option>
+          <option>🌾 حبوب وبقوليات</option>
+          <option>🧃 عصائر</option>
+          <option>📦 أخرى</option>
+        </select>
+      </div>
+      <div class="ig">
+        <label>الباركود</label>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="ab" placeholder="امسح أو أدخل الباركود" style="flex:1">
+          <button class="btn b" style="width:auto;padding:12px 14px;margin:0" onclick="document.getElementById('si2f').click()">📷</button>
+        </div>
+      </div>
+      <input id="si2f" type="file" accept="image/*" capture="environment" onchange="handleImg(this,'add')">
+      <div class="prev" id="p2"><img id="img2" src="" alt=""><div class="pstat loading" id="ps2">⏳ جارٍ القراءة...</div></div>
+      <button class="btn g" onclick="addProduct()" style="margin-top:4px">✅ حفظ المنتج</button>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div class="sec" id="tab-list">
+    <div class="cloud-status" id="cloudStatus">☁️ جارٍ التحميل...</div>
+    <div class="sgrid">
+      <div class="sc"><div class="sn" id="stn">0</div><div class="sl">إجمالي المنتجات</div></div>
+      <div class="sc"><div class="sn" id="sav">0</div><div class="sl">متوسط السعر</div></div>
+    </div>
+    <div class="sbox"><input type="text" id="srch" placeholder="ابحث عن منتج..." oninput="renderList()"><span class="si2">🔍</span></div>
+    <div class="ig" style="margin-bottom:10px">
+      <select id="fcat" onchange="renderList()" style="font-size:14px;padding:8px 12px">
+        <option value="">📦 جميع الفئات</option>
+        <option>🥤 مشروبات</option>
+        <option>🥫 معلبات</option>
+        <option>🧊 مجمدات</option>
+        <option>🍞 مخبوزات</option>
+        <option>🧴 منظفات</option>
+        <option>🍬 حلويات وسناكس</option>
+        <option>🥛 ألبان وأجبان</option>
+        <option>🌾 حبوب وبقوليات</option>
+        <option>🧃 عصائر</option>
+        <option>📦 أخرى</option>
+      </select>
+    </div>
+    <div id="plist"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="sec" id="tab-settings">
+    <div class="card">
+      <div class="ctitle">🎨 المظهر</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <span style="font-size:15px;font-weight:700">الوضع الليلي 🌙</span>
+        <div id="darkToggle" onclick="toggleDark()" style="width:52px;height:28px;border-radius:14px;background:#ccc;cursor:pointer;position:relative;transition:background .3s">
+          <div id="darkThumb" style="width:22px;height:22px;border-radius:50%;background:#fff;position:absolute;top:3px;right:3px;transition:transform .3s;box-shadow:0 2px 4px rgba(0,0,0,.3)"></div>
+        </div>
+      </div>
+      <div>
+        <label style="margin-bottom:10px;display:block">حجم الخط</label>
+        <div style="display:flex;gap:8px">
+          <button class="btn gray sm" onclick="setFontSize('small')" id="fs-small" style="flex:1;padding:10px">صغير</button>
+          <button class="btn g sm" onclick="setFontSize('medium')" id="fs-medium" style="flex:1;padding:10px">متوسط</button>
+          <button class="btn gray sm" onclick="setFontSize('large')" id="fs-large" style="flex:1;padding:10px">كبير</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">👤 معلومات الحساب</div>
+      <p style="font-size:15px;color:var(--muted)">اسم المستخدم: <strong id="settingsUser" style="color:var(--green-dark)"></strong></p>
+    </div>
+    <div class="card">
+      <div class="ctitle">🔐 تغيير كلمة مرور الحساب</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">كلمة مرور تسجيل الدخول</p>
+      <div class="ig"><label>كلمة المرور الحالية</label><input type="password" id="cp-old" placeholder="كلمة المرور الحالية"></div>
+      <div class="ig"><label>كلمة المرور الجديدة</label><input type="password" id="cp-new" placeholder="6 أحرف على الأقل"></div>
+      <div class="ig"><label>تأكيد كلمة المرور الجديدة</label><input type="password" id="cp-new2" placeholder="أعد الكتابة"></div>
+      <button class="btn g" onclick="changePassword()">🔐 تغيير كلمة مرور الحساب</button>
+      <p style="font-size:12px;color:var(--muted);text-align:center">سيُخرجك من جميع الأجهزة بعد التغيير</p>
+    </div>
+    <div class="card">
+      <div class="ctitle">🛡️ كلمة مرور التعديل والحذف</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">كلمة مرور مستقلة لحماية تعديل وحذف المنتجات</p>
+      <div class="ig"><label>كلمة المرور الحالية للعمليات</label><input type="password" id="op-old" placeholder="اتركها فارغة إن لم تكن محددة"></div>
+      <div class="ig"><label>كلمة المرور الجديدة للعمليات</label><input type="password" id="op-new" placeholder="4 أحرف على الأقل"></div>
+      <div class="ig"><label>تأكيد كلمة المرور</label><input type="password" id="op-new2" placeholder="أعد الكتابة"></div>
+      <button class="btn b" onclick="changeOpPassword()">🛡️ تغيير كلمة مرور العمليات</button>
+    </div>
+    <div class="card">
+      <div class="ctitle">👷 كلمة مرور الموظف</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">الموظف يقدر يضيف منتجات فقط — لا تعديل ولا حذف</p>
+      <div class="ig"><label>كلمة مرور الموظف الجديدة</label><input type="password" id="emp-new" placeholder="4 أحرف على الأقل"></div>
+      <div class="ig"><label>تأكيد كلمة مرور الموظف</label><input type="password" id="emp-new2" placeholder="أعد الكتابة"></div>
+      <button class="btn b" onclick="changeEmpPassword()">👷 حفظ كلمة مرور الموظف</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="mbg" id="em">
+  <div class="modal">
+    <div class="mt2">✏️ تعديل المنتج</div>
+    <input type="hidden" id="ei">
+    <div class="ig"><label>اسم المنتج</label><input type="text" id="en"></div>
+    <div class="ig"><label>السعر (د.ع)</label><input type="number" id="ep"></div>
+    <div class="ig">
+      <label>الفئة</label>
+      <select id="ecat">
+        <option value="">-- بدون فئة --</option>
+        <option>🥤 مشروبات</option>
+        <option>🥫 معلبات</option>
+        <option>🧊 مجمدات</option>
+        <option>🍞 مخبوزات</option>
+        <option>🧴 منظفات</option>
+        <option>🍬 حلويات وسناكس</option>
+        <option>🥛 ألبان وأجبان</option>
+        <option>🌾 حبوب وبقوليات</option>
+        <option>🧃 عصائر</option>
+        <option>📦 أخرى</option>
+      </select>
+    </div>
+    <div class="ig"><label>الباركود</label><input type="text" id="eb"></div>
+    <div class="ig"><label>🛡️ كلمة مرور العمليات</label><input type="password" id="edit-pass" placeholder="كلمة مرور التعديل والحذف"></div>
+    <div class="mba"><button class="mc" onclick="closeModal('em')">إلغاء</button><button class="ms" onclick="saveEdit()">💾 حفظ</button></div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="mbg" id="dm">
+  <div class="modal">
+    <div class="mt2">🗑️ تأكيد الحذف</div>
+    <p style="text-align:center;color:var(--muted);margin-bottom:16px;font-size:15px">هل تريد حذف هذا المنتج؟</p>
+    <div class="ig"><label>🛡️ كلمة مرور العمليات</label><input type="password" id="del-pass" placeholder="كلمة مرور التعديل والحذف"></div>
+    <input type="hidden" id="del-idx">
+    <div class="mba"><button class="mc" onclick="closeModal('dm')">إلغاء</button><button class="ms" style="background:var(--danger)" onclick="confirmDelete()">🗑️ حذف</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="https://unpkg.com/@zxing/library@0.18.6/umd/index.min.js"></script>
+<script>
+const SUPA_URL = 'https://yrxfpcaytdqhwgzhnpab.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlyeGZwY2F5dGRxaHdnemhucGFiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3MTg1ODEsImV4cCI6MjA5MDI5NDU4MX0.P_HwtY0TMHzNHmGuqQfSwtQpr6z6wYfWJSCAsVnnsdQ';
+const H = {'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY};
+
+let products = [];
+let currentUser = null;
+let isOnline = navigator.onLine;
+let qrReader = null;
+let qrStream = null;
+
+window.addEventListener('online',  () => { isOnline=true;  document.getElementById('offlineBadge').classList.remove('on'); loadFromCloud(); toast('✅ عاد الإنترنت - جارٍ المزامنة'); });
+window.addEventListener('offline', () => { isOnline=false; document.getElementById('offlineBadge').classList.add('on'); toast('📵 انقطع الإنترنت - وضع محلي'); });
+
+// HASH
+async function hashPass(p) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(p));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+// SESSION
+function saveSession(u) { currentUser=u; localStorage.setItem('mtjri_sess',JSON.stringify(u)); }
+function loadSession() { try{return JSON.parse(localStorage.getItem('mtjri_sess'));}catch(e){return null;} }
+function clearSession() { currentUser=null; localStorage.removeItem('mtjri_sess'); }
+
+// OP PASSWORD (separate from account password)
+function getOpPassKey() { return 'mtjri_oppass_'+(currentUser?currentUser.id:''); }
+async function setOpPassword(pass) { localStorage.setItem(getOpPassKey(), await hashPass(pass)); }
+async function verifyOpPassword(pass) {
+  const stored = localStorage.getItem(getOpPassKey());
+  if (!stored) { toast('⚠️ لم تُحدد كلمة مرور العمليات بعد - اذهب للإعدادات'); return false; }
+  return stored === await hashPass(pass);
+}
+async function changeOpPassword() {
+  const old = document.getElementById('op-old').value;
+  const np  = document.getElementById('op-new').value;
+  const np2 = document.getElementById('op-new2').value;
+  if (!np) return toast('⚠️ أدخل كلمة المرور الجديدة');
+  if (np !== np2) return toast('⚠️ كلمتا المرور غير متطابقتين');
+  if (np.length < 4) return toast('⚠️ كلمة المرور قصيرة جداً');
+  const stored = localStorage.getItem(getOpPassKey());
+  if (stored) {
+    if (!old) return toast('⚠️ أدخل كلمة المرور الحالية');
+    if (stored !== await hashPass(old)) return toast('⚠️ كلمة المرور الحالية غير صحيحة');
+  }
+  await setOpPassword(np);
+  document.getElementById('op-old').value='';
+  document.getElementById('op-new').value='';
+  document.getElementById('op-new2').value='';
+  toast('✅ تم تحديث كلمة مرور العمليات!');
+}
+
+// AUTH TABS
+function switchAuth(tab) {
+  ['login','register','forgot'].forEach((t,i) => {
+    document.querySelectorAll('.auth-tab')[i].classList.toggle('active',t===tab);
+    document.getElementById('auth-'+t).classList.toggle('active',t===tab);
+  });
+  ['login-err','reg-err','forg-err'].forEach(id=>{const e=document.getElementById(id);if(e){e.classList.remove('on');e.textContent='';} });
+}
+function showErr(id,msg){const e=document.getElementById(id);e.textContent=msg;e.classList.add('on');}
+
+// REGISTER
+async function doRegister() {
+  const username = document.getElementById('r-user').value.trim().toLowerCase();
+  const pass = document.getElementById('r-pass').value;
+  const pass2 = document.getElementById('r-pass2').value;
+  const sq = document.getElementById('r-sq').value;
+  const sa = document.getElementById('r-sa').value.trim().toLowerCase();
+  if (!username||!pass||!sq||!sa) return showErr('reg-err','⚠️ أكمل جميع الحقول');
+  if (pass!==pass2) return showErr('reg-err','⚠️ كلمتا المرور غير متطابقتين');
+  if (pass.length<6) return showErr('reg-err','⚠️ كلمة المرور 6 أحرف على الأقل');
+  if (!isOnline) return showErr('reg-err','⚠️ تحتاج إنترنت لإنشاء حساب');
+  try {
+    const chk = await fetch(SUPA_URL+'/rest/v1/users?username=eq.'+encodeURIComponent(username)+'&select=id',{headers:H});
+    const ex = await chk.json();
+    if (ex.length) return showErr('reg-err','⚠️ اسم المستخدم موجود مسبقاً');
+    const hp = await hashPass(pass), hs = await hashPass(sa);
+    const res = await fetch(SUPA_URL+'/rest/v1/users',{method:'POST',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({username,password:hp,security_question:sq,security_answer:hs})});
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    localStorage.setItem('mtjri_usr_'+username, JSON.stringify(d[0]));
+    saveSession({id:d[0].id,username});
+    startApp(); toast('✅ تم إنشاء الحساب!');
+  } catch(e){ showErr('reg-err','⚠️ حدث خطأ، حاول مرة أخرى'); }
+}
+
+// LOGIN
+async function doLogin() {
+  const username = document.getElementById('l-user').value.trim().toLowerCase();
+  const pass = document.getElementById('l-pass').value;
+  if (!username||!pass) return showErr('login-err','⚠️ أدخل اسم المستخدم وكلمة المرور');
+  const hp = await hashPass(pass);
+
+  if (!isOnline) {
+    const c = localStorage.getItem('mtjri_usr_'+username);
+    if (c) {
+      const u=JSON.parse(c);
+      if (u.password===hp) { saveSession({id:u.id,username,role:'admin'}); startApp(); return; }
+      if (u.emp_password && u.emp_password===hp) { saveSession({id:u.id,username,role:'employee'}); startApp(); return; }
+    }
+    return showErr('login-err','⚠️ لا يوجد إنترنت للتحقق');
+  }
+  try {
+    const res = await fetch(SUPA_URL+'/rest/v1/users?username=eq.'+encodeURIComponent(username)+'&select=*',{headers:H});
+    const d = await res.json();
+    if (!d.length) return showErr('login-err','⚠️ اسم المستخدم غير موجود');
+    const u = d[0];
+    // check admin password
+    if (u.password===hp) {
+      document.getElementById('forgot-hint').style.display='none';
+      localStorage.setItem('mtjri_usr_'+username, JSON.stringify(u));
+      saveSession({id:u.id,username,role:'admin',token:u.session_token});
+      startApp(); return;
+    }
+    // check employee password
+    if (u.emp_password && u.emp_password===hp) {
+      document.getElementById('forgot-hint').style.display='none';
+      localStorage.setItem('mtjri_usr_'+username, JSON.stringify(u));
+      saveSession({id:u.id,username,role:'employee'});
+      startApp(); return;
+    }
+    // wrong password
+    showErr('login-err','⚠️ كلمة المرور غير صحيحة');
+    document.getElementById('forgot-hint').style.display='block';
+  } catch(e){ showErr('login-err','⚠️ حدث خطأ'); }
+}
+
+// FORGOT
+let forgotId=null;
+async function forgotStep1() {
+  const username = document.getElementById('f-user').value.trim().toLowerCase();
+  if (!username) return showErr('forg-err','⚠️ أدخل اسم المستخدم');
+  if (!isOnline) return showErr('forg-err','⚠️ تحتاج إنترنت');
+  try {
+    const res = await fetch(SUPA_URL+'/rest/v1/users?username=eq.'+encodeURIComponent(username)+'&select=id,security_question',{headers:H});
+    const d = await res.json();
+    if (!d.length) return showErr('forg-err','⚠️ اسم المستخدم غير موجود');
+    forgotId=d[0].id;
+    document.getElementById('f-sq-label').textContent='❓ '+d[0].security_question;
+    document.getElementById('forg-step1').style.display='none';
+    document.getElementById('forg-step2').style.display='block';
+  } catch(e){ showErr('forg-err','⚠️ حدث خطأ'); }
+}
+async function forgotStep2() {
+  const sa=document.getElementById('f-sa').value.trim().toLowerCase();
+  const np=document.getElementById('f-np').value;
+  const np2=document.getElementById('f-np2').value;
+  if (!sa||!np) return showErr('forg-err','⚠️ أكمل جميع الحقول');
+  if (np!==np2) return showErr('forg-err','⚠️ كلمتا المرور غير متطابقتين');
+  if (np.length<6) return showErr('forg-err','⚠️ كلمة المرور قصيرة جداً');
+  try {
+    const hs=await hashPass(sa);
+    const chk=await fetch(SUPA_URL+'/rest/v1/users?id=eq.'+forgotId+'&security_answer=eq.'+encodeURIComponent(hs)+'&select=id',{headers:H});
+    const d=await chk.json();
+    if (!d.length) return showErr('forg-err','⚠️ إجابة سؤال الأمان غير صحيحة');
+    const hn=await hashPass(np), tok=crypto.randomUUID();
+    await fetch(SUPA_URL+'/rest/v1/users?id=eq.'+forgotId,{method:'PATCH',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({password:hn,session_token:tok})});
+    toast('✅ تم تغيير كلمة المرور!');
+    resetForgot(); switchAuth('login');
+  } catch(e){ showErr('forg-err','⚠️ حدث خطأ'); }
+}
+function resetForgot() {
+  forgotId=null;
+  document.getElementById('forg-step1').style.display='block';
+  document.getElementById('forg-step2').style.display='none';
+  ['f-user','f-sa','f-np','f-np2'].forEach(id=>document.getElementById(id).value='');
+}
+
+// CHANGE ACCOUNT PASSWORD
+async function changePassword() {
+  const old=document.getElementById('cp-old').value;
+  const np=document.getElementById('cp-new').value;
+  const np2=document.getElementById('cp-new2').value;
+  if (!old||!np) return toast('⚠️ أكمل جميع الحقول');
+  if (np!==np2) return toast('⚠️ كلمتا المرور غير متطابقتين');
+  if (np.length<6) return toast('⚠️ كلمة المرور قصيرة جداً');
+  if (!isOnline) return toast('⚠️ تحتاج إنترنت');
+  const ho=await hashPass(old);
+  try {
+    const chk=await fetch(SUPA_URL+'/rest/v1/users?id=eq.'+currentUser.id+'&password=eq.'+encodeURIComponent(ho)+'&select=id',{headers:H});
+    const d=await chk.json();
+    if (!d.length) return toast('⚠️ كلمة المرور الحالية غير صحيحة');
+    const hn=await hashPass(np), tok=crypto.randomUUID();
+    await fetch(SUPA_URL+'/rest/v1/users?id=eq.'+currentUser.id,{method:'PATCH',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({password:hn,session_token:tok})});
+    toast('✅ تم التغيير! جارٍ الخروج...');
+    setTimeout(doLogout,2000);
+  } catch(e){ toast('⚠️ حدث خطأ'); }
+}
+
+// LOGOUT
+function doLogout() {
+  stopQR(); clearSession(); products=[];
+  document.getElementById('app').style.display='none';
+  document.getElementById('authPage').style.display='block';
+  switchAuth('login');
+  document.getElementById('l-user').value='';
+  document.getElementById('l-pass').value='';
+}
+
+// START APP
+function startApp() {
+  document.getElementById('authPage').style.display='none';
+  document.getElementById('app').style.display='block';
+  const isEmployee = currentUser.role === 'employee';
+  document.getElementById('huser').textContent = currentUser.username + (isEmployee?' 👷':'');
+  document.getElementById('settingsUser').textContent = currentUser.username;
+  // hide settings tab for employee
+  const settingsTab = document.querySelector('.tab:last-child');
+  if (settingsTab) settingsTab.style.display = isEmployee ? 'none' : '';
+  const hasOp = !!localStorage.getItem(getOpPassKey());
+  if (!hasOp && !isEmployee) setTimeout(()=>toast('⚠️ لم تُحدد كلمة مرور العمليات - اذهب للإعدادات'),1000);
+  if (!isOnline) document.getElementById('offlineBadge').classList.add('on');
+  loadFromCloud();
+}
+
+// QR LIVE SCANNER - FAST VERSION
+let qrAnimFrame = null;
+let zxingReader = null;
+let nativeBarcodeDetector = null;
+let lastScanTime = 0;
+const SCAN_INTERVAL = 80; // ms between scans (~12fps scanning)
+
+// Pre-init BarcodeDetector if available (fastest)
+if ('BarcodeDetector' in window) {
+  try {
+    nativeBarcodeDetector = new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','qr_code','data_matrix','itf']});
+  } catch(e){}
+}
+
+async function startQR() {
+  const wrap = document.getElementById('qr-wrap');
+  const video = document.getElementById('qr-video');
+  const status = document.getElementById('qr-status');
+  wrap.style.display = 'block';
+  status.textContent = '🔍 جارٍ المسح...';
+  status.style.color = 'var(--gold)';
+  try {
+    // Use lower resolution for faster processing
+    qrStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:640},height:{ideal:480}}});
+    video.srcObject = qrStream;
+    await video.play();
+
+    // Only init ZXing as fallback if no native BarcodeDetector
+    if (!nativeBarcodeDetector) {
+      zxingReader = new ZXing.BrowserMultiFormatReader(); // no TRY_HARDER = faster
+    }
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+
+    async function scanFrame() {
+      if (!qrStream) return;
+      const now = performance.now();
+      if (video.readyState === video.HAVE_ENOUGH_DATA && now - lastScanTime >= SCAN_INTERVAL) {
+        lastScanTime = now;
+        // Scale down for speed: scan at 320x240 max
+        const SW = Math.min(video.videoWidth, 320);
+        const SH = Math.round(video.videoHeight * (SW / video.videoWidth));
+        canvas.width = SW; canvas.height = SH;
+        ctx.drawImage(video, 0, 0, SW, SH);
+        try {
+          let code = null;
+          // 1. Native BarcodeDetector (fastest - hardware accelerated)
+          if (nativeBarcodeDetector) {
+            const results = await nativeBarcodeDetector.detect(video);
+            if (results.length) code = results[0].rawValue;
+          }
+          // 2. jsQR for QR codes (fast JS)
+          if (!code) {
+            const imgData = ctx.getImageData(0, 0, SW, SH);
+            const qr = jsQR(imgData.data, imgData.width, imgData.height, {inversionAttempts:'dontInvert'});
+            if (qr) code = qr.data;
+          }
+          // 3. ZXing fallback (only if no native detector)
+          if (!code && zxingReader) {
+            const lum = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
+            const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(lum));
+            const result = zxingReader.decodeBitmap(bitmap);
+            if (result) code = result.getText();
+          }
+          if (code) {
+            status.textContent = '✅ تم: ' + code;
+            status.style.color = '#fff';
+            stopQR();
+            document.getElementById('mbc').value = code;
+            searchBCV(code);
+            return;
+          }
+        } catch(e) {}
+      }
+      qrAnimFrame = requestAnimationFrame(scanFrame);
+    }
+    qrAnimFrame = requestAnimationFrame(scanFrame);
+  } catch(e) {
+    wrap.style.display = 'none';
+    toast('⚠️ لا يمكن الوصول للكاميرا');
+  }
+}
+function stopQR() {
+  if (qrAnimFrame) { cancelAnimationFrame(qrAnimFrame); qrAnimFrame=null; }
+  if (zxingReader) { try { zxingReader.reset(); } catch(e){} zxingReader=null; }
+  if (qrStream) { qrStream.getTracks().forEach(t=>t.stop()); qrStream=null; }
+  const wrap = document.getElementById('qr-wrap');
+  if (wrap) wrap.style.display = 'none';
+}
+
+// CLOUD
+async function loadFromCloud() {
+  setSyncSpin(true); setCloudStatus('','⏳ جارٍ التحميل...');
+  if (!isOnline) {
+    products=JSON.parse(localStorage.getItem('mtjri_products')||'[]');
+    updateUI(); renderList(); setCloudStatus('err','📵 بيانات محلية'); setSyncSpin(false); return false;
+  }
+  try {
+    const res=await fetch(SUPA_URL+'/rest/v1/products?select=*&order=id.asc',{headers:H});
+    if (!res.ok) throw new Error();
+    const d=await res.json();
+    products=d.map(r=>({id:r.id,name:r.name,price:r.price,bc:r.bc||'',cat:r.cat||''}));
+    localStorage.setItem('mtjri_products',JSON.stringify(products));
+    updateUI(); renderList(); setCloudStatus('ok','✅ متزامن مع السحابة'); return true;
+  } catch(e) {
+    products=JSON.parse(localStorage.getItem('mtjri_products')||'[]');
+    updateUI(); renderList(); setCloudStatus('err','⚠️ بيانات محلية'); return false;
+  } finally { setSyncSpin(false); }
+}
+async function addToCloud(p) {
+  const res=await fetch(SUPA_URL+'/rest/v1/products',{method:'POST',headers:{...H,'Prefer':'return=representation'},body:JSON.stringify({name:p.name,price:p.price,bc:p.bc,cat:p.cat||''})});
+  if (!res.ok) throw new Error();
+  return (await res.json())[0].id;
+}
+async function updateInCloud(p) {
+  const res=await fetch(SUPA_URL+'/rest/v1/products?id=eq.'+p.id,{method:'PATCH',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({name:p.name,price:p.price,bc:p.bc,cat:p.cat||''})});
+  if (!res.ok) throw new Error();
+}
+async function deleteFromCloud(id) {
+  const res=await fetch(SUPA_URL+'/rest/v1/products?id=eq.'+id,{method:'DELETE',headers:H});
+  if (!res.ok) throw new Error();
+}
+async function syncNow() { toast('🔄 جارٍ المزامنة...'); const ok=await loadFromCloud(); toast(ok?'✅ تمت المزامنة!':'⚠️ تعذّرت المزامنة'); }
+
+// UI
+function setSyncSpin(on){document.getElementById('syncBtn').classList.toggle('spinning',on);}
+function setCloudStatus(type,msg){const e=document.getElementById('cloudStatus');if(e){e.className='cloud-status '+type;e.textContent=msg;}}
+function updateUI(){
+  const n=products.length;
+  document.getElementById('hcount').textContent=n+' منتج';
+  document.getElementById('stn').textContent=n;
+  document.getElementById('sav').textContent=n?Math.round(products.reduce((s,p)=>s+p.price,0)/n).toLocaleString():'0';
+}
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800);}
+function goTab(name,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active'); el.classList.add('active');
+  if (name==='list') loadFromCloud();
+  if (name!=='scan') stopQR();
+}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+
+// BARCODE IMAGE
+function handleImg(input,mode) {
+  if (!input.files||!input.files[0]) return;
+  const imgEl=document.getElementById(mode==='scan'?'img1':'img2');
+  const prev=document.getElementById(mode==='scan'?'p1':'p2');
+  const stat=document.getElementById(mode==='scan'?'ps1':'ps2');
+  prev.classList.add('on'); stat.className='pstat loading'; stat.textContent='⏳ جارٍ قراءة الباركود...';
+  const reader=new FileReader();
+  reader.onload=function(e){
+    imgEl.src=e.target.result;
+    imgEl.onload=async function(){
+      const code=await decodeBarcode(imgEl);
+      if (code){
+        stat.className='pstat ok'; stat.textContent='✅ تم: '+code;
+        if (mode==='scan'){document.getElementById('mbc').value=code;searchBCV(code);}
+        else{document.getElementById('ab').value=code;toast('✅ تم مسح الباركود: '+code);}
+      } else { stat.className='pstat fail'; stat.textContent='❌ لم تُقرأ، صوّر بوضوح وحاول مجدداً'; }
+    };
+  };
+  reader.readAsDataURL(input.files[0]); input.value='';
+}
+async function decodeBarcode(imgEl) {
+  // 1. Native BarcodeDetector (fastest - hardware accelerated on supported devices)
+  if ('BarcodeDetector' in window) {
+    try {
+      const d = nativeBarcodeDetector || new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','qr_code','data_matrix','itf']});
+      const r = await d.detect(imgEl);
+      if (r.length) return r[0].rawValue;
+    } catch(e){}
+  }
+  // 2. jsQR (fast for QR codes)
+  try {
+    const canvas = document.createElement('canvas');
+    // Scale down large images for speed
+    const MAX = 800;
+    const scale = Math.min(1, MAX / Math.max(imgEl.naturalWidth || imgEl.width, imgEl.naturalHeight || imgEl.height));
+    canvas.width = Math.round((imgEl.naturalWidth || imgEl.width) * scale);
+    canvas.height = Math.round((imgEl.naturalHeight || imgEl.height) * scale);
+    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+    ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const code = jsQR(imageData.data, imageData.width, imageData.height, {inversionAttempts:'dontInvert'});
+    if (code) return code.data;
+    // Try ZXing on same canvas (reuse)
+    try {
+      const lum = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
+      const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(lum));
+      const reader = new ZXing.BrowserMultiFormatReader();
+      const result = reader.decodeBitmap(bitmap);
+      if (result) return result.getText();
+    } catch(e2){}
+  } catch(e){}
+  // 3. Quagga fallback (slowest, last resort)
+  return new Promise(resolve=>{
+    Quagga.decodeSingle({decoder:{readers:['ean_reader','ean_8_reader','code_128_reader','upc_reader','upc_e_reader']},locate:true,src:imgEl.src},r=>resolve(r&&r.codeResult?r.codeResult.code:null));
+  });
+}
+
+// SEARCH
+function searchBC(){const c=document.getElementById('mbc').value.trim();if(!c){toast('⚠️ أدخل رقم الباركود');return;}searchBCV(c);}
+function searchBCV(c){
+  ['rok','rno'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  const p=products.find(x=>x.bc===c);
+  if(p){document.getElementById('rname').textContent=p.name;document.getElementById('rprice').textContent=p.price.toLocaleString();document.getElementById('rbc').textContent='🔢 '+c;document.getElementById('rok').classList.add('on');}
+  else{document.getElementById('rno').classList.add('on');}
+}
+
+// EMPLOYEE PASSWORD
+async function changeEmpPassword() {
+  const np = document.getElementById('emp-new').value;
+  const np2 = document.getElementById('emp-new2').value;
+  if (!np) return toast('⚠️ أدخل كلمة مرور الموظف');
+  if (np!==np2) return toast('⚠️ كلمتا المرور غير متطابقتين');
+  if (np.length<4) return toast('⚠️ كلمة المرور قصيرة جداً');
+  const hp = await hashPass(np);
+  try {
+    if (isOnline) {
+      await fetch(SUPA_URL+'/rest/v1/users?id=eq.'+currentUser.id,{method:'PATCH',headers:{...H,'Prefer':'return=minimal'},body:JSON.stringify({emp_password:hp})});
+      // update local cache
+      const cached = localStorage.getItem('mtjri_usr_'+currentUser.username);
+      if (cached) { const u=JSON.parse(cached); u.emp_password=hp; localStorage.setItem('mtjri_usr_'+currentUser.username,JSON.stringify(u)); }
+    } else {
+      const cached = localStorage.getItem('mtjri_usr_'+currentUser.username);
+      if (cached) { const u=JSON.parse(cached); u.emp_password=hp; localStorage.setItem('mtjri_usr_'+currentUser.username,JSON.stringify(u)); }
+    }
+    document.getElementById('emp-new').value='';
+    document.getElementById('emp-new2').value='';
+    toast('✅ تم حفظ كلمة مرور الموظف!');
+  } catch(e) { toast('⚠️ حدث خطأ، حاول مرة أخرى'); }
+}
+async function verifyOpOrEmpPassword(pass) {
+  const hp = await hashPass(pass);
+  // check admin op password (localStorage)
+  const opStored = localStorage.getItem(getOpPassKey());
+  if (opStored && opStored === hp) return 'admin';
+  // check employee password (from Supabase cache)
+  const cached = localStorage.getItem('mtjri_usr_'+currentUser.username);
+  if (cached) {
+    const u = JSON.parse(cached);
+    if (u.emp_password && u.emp_password === hp) return 'employee';
+  }
+  // try fetch from cloud
+  if (isOnline) {
+    try {
+      const res = await fetch(SUPA_URL+'/rest/v1/users?id=eq.'+currentUser.id+'&select=emp_password',{headers:H});
+      const d = await res.json();
+      if (d.length && d[0].emp_password && d[0].emp_password === hp) return 'employee';
+    } catch(e){}
+  }
+  return null;
+}
+
+// ADD
+async function addProduct() {
+  const name=document.getElementById('an').value.trim();
+  const price=document.getElementById('ap').value.trim();
+  const bc=document.getElementById('ab').value.trim();
+  const cat=document.getElementById('acat').value;
+  if (!name) return toast('⚠️ أدخل اسم المنتج');
+  if (!price) return toast('⚠️ أدخل السعر');
+  if (bc && products.find(p=>p.bc===bc)) return toast('⚠️ هذا الباركود موجود مسبقاً!');
+  if (products.find(p=>p.name.toLowerCase()===name.toLowerCase())) return toast('⚠️ منتج بهذا الاسم موجود مسبقاً!');
+  const newP={name,price:parseFloat(price),bc,cat};
+  if (!isOnline) {
+    newP.id=Date.now(); products.push(newP);
+    localStorage.setItem('mtjri_products',JSON.stringify(products));
+    updateUI(); clearAddForm();
+    toast('💾 حُفظ محلياً - سيُزامن عند عودة الإنترنت'); return;
+  }
+  toast('⏳ جارٍ الحفظ...'); setSyncSpin(true);
+  try {
+    const id=await addToCloud(newP); newP.id=id; products.push(newP);
+    localStorage.setItem('mtjri_products',JSON.stringify(products));
+    updateUI(); clearAddForm(); setCloudStatus('ok','✅ تم الحفظ على السحابة'); toast('✅ تم حفظ المنتج!');
+  } catch(e){ toast('⚠️ فشل الحفظ، تحقق من الإنترنت'); setCloudStatus('err','⚠️ فشل الحفظ'); }
+  setSyncSpin(false);
+}
+function clearAddForm(){
+  document.getElementById('an').value='';
+  document.getElementById('ap').value='';
+  document.getElementById('ab').value='';
+  document.getElementById('acat').value='';
+  document.getElementById('p2').classList.remove('on');
+}
+
+// LIST
+function renderList() {
+  const q=document.getElementById('srch').value.toLowerCase();
+  const fc=document.getElementById('fcat').value;
+  const f=products.filter(p=>{
+    const matchQ=p.name.toLowerCase().includes(q)||(p.bc||'').includes(q);
+    const matchC=!fc||(p.cat||'')=== fc;
+    return matchQ && matchC;
+  });
+  const el=document.getElementById('plist');
+  if (!f.length){el.innerHTML=`<div class="empty"><div class="ei">${products.length?'🔍':'📦'}</div><p>${products.length?'لا توجد نتائج':'لا توجد منتجات بعد'}</p></div>`;return;}
+  const isEmployee = currentUser && currentUser.role === 'employee';
+  el.innerHTML=f.map(p=>{
+    const i=products.indexOf(p);
+    return `<div class="pi">
+      ${!isEmployee?`<div class="pa"><button class="btn gld sm" onclick="openEdit(${i})">✏️</button><button class="btn r sm" onclick="openDelete(${i})">🗑️</button></div>`:''}
+      <div class="pinfo"><div class="pn">${p.name}</div><div class="pb">${p.cat?'<span style="background:var(--border);border-radius:6px;padding:1px 6px;font-size:11px">'+p.cat+'</span> ':''} ${p.bc?'🔢 '+p.bc:'—'}</div></div>
+      <div class="pp">${p.price.toLocaleString()}<br><small style="font-size:11px;color:#6b7c6b">د.ع</small></div>
+    </div>`;
+  }).join('');
+}
+
+// DELETE
+function openDelete(i){document.getElementById('del-idx').value=i;document.getElementById('del-pass').value='';document.getElementById('dm').classList.add('on');}
+async function confirmDelete() {
+  const i=+document.getElementById('del-idx').value;
+  const pass=document.getElementById('del-pass').value;
+  if (!pass) return toast('⚠️ أدخل كلمة مرور العمليات');
+  const role = await verifyOpOrEmpPassword(pass);
+  if (!role) return toast('⚠️ كلمة المرور غير صحيحة');
+  if (role==='employee') return toast('⚠️ صلاحية الموظف لا تسمح بالحذف');
+  const id=products[i].id; products.splice(i,1);
+  updateUI(); renderList(); localStorage.setItem('mtjri_products',JSON.stringify(products));
+  closeModal('dm'); toast('🗑️ جارٍ الحذف...');
+  try { await deleteFromCloud(id); toast('🗑️ تم الحذف'); } catch(e){ toast('⚠️ حُذف محلياً فقط'); }
+}
+
+// EDIT
+function openEdit(i){
+  const p=products[i];
+  document.getElementById('ei').value=i; document.getElementById('en').value=p.name;
+  document.getElementById('ep').value=p.price; document.getElementById('eb').value=p.bc||'';
+  document.getElementById('ecat').value=p.cat||'';
+  document.getElementById('edit-pass').value=''; document.getElementById('em').classList.add('on');
+}
+async function saveEdit() {
+  const i=+document.getElementById('ei').value;
+  const name=document.getElementById('en').value.trim();
+  const price=document.getElementById('ep').value.trim();
+  const bc=document.getElementById('eb').value.trim();
+  const cat=document.getElementById('ecat').value;
+  const pass=document.getElementById('edit-pass').value;
+  if (!name||!price) return toast('⚠️ أدخل الاسم والسعر');
+  if (!pass) return toast('⚠️ أدخل كلمة مرور العمليات');
+  const role = await verifyOpOrEmpPassword(pass);
+  if (!role) return toast('⚠️ كلمة المرور غير صحيحة');
+  if (role==='employee') return toast('⚠️ صلاحية الموظف لا تسمح بالتعديل');
+  const id=products[i].id; products[i]={id,name,price:parseFloat(price),bc,cat};
+  updateUI(); closeModal('em'); renderList();
+  localStorage.setItem('mtjri_products',JSON.stringify(products));
+  try { await updateInCloud(products[i]); toast('✅ تم التعديل!'); setCloudStatus('ok','✅ تم الحفظ على السحابة'); }
+  catch(e){ toast('⚠️ عُدّل محلياً فقط'); setCloudStatus('err','⚠️ فشل التعديل'); }
+}
+
+// DARK MODE & FONT SIZE
+function toggleDark() {
+  const isDark = document.body.classList.toggle('dark');
+  localStorage.setItem('mtjri_dark', isDark ? '1' : '0');
+  updateDarkUI(isDark);
+}
+function updateDarkUI(isDark) {
+  const toggle = document.getElementById('darkToggle');
+  const thumb = document.getElementById('darkThumb');
+  if (!toggle) return;
+  toggle.style.background = isDark ? '#25a864' : '#ccc';
+  thumb.style.transform = isDark ? 'translateX(-24px)' : 'translateX(0)';
+}
+function setFontSize(size) {
+  const sizes = {small:'14px', medium:'16px', large:'19px'};
+  const fs = sizes[size] || '16px';
+  document.documentElement.style.setProperty('--fs', fs);
+  document.body.style.fontSize = fs;
+  localStorage.setItem('mtjri_fs', size);
+  ['small','medium','large'].forEach(s => {
+    const btn = document.getElementById('fs-'+s);
+    if (!btn) return;
+    btn.className = 'btn sm ' + (s===size?'g':'gray');
+    btn.style.flex = '1';
+    btn.style.padding = '10px';
+  });
+}
+function loadAppearance() {
+  const dark = localStorage.getItem('mtjri_dark') === '1';
+  if (dark) document.body.classList.add('dark');
+  updateDarkUI(dark);
+  const fs = localStorage.getItem('mtjri_fs') || 'medium';
+  const sizes = {small:'14px', medium:'16px', large:'19px'};
+  document.documentElement.style.setProperty('--fs', sizes[fs]);
+  document.body.style.fontSize = sizes[fs];
+  // update buttons after DOM ready
+  setTimeout(()=>setFontSize(fs), 100);
+}
+
+// INIT
+(function(){
+  loadAppearance();
+  const s=loadSession();
+  if(s){currentUser=s;startApp();}
+  setInterval(()=>{if(currentUser&&isOnline)loadFromCloud();},30000);
+  if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
